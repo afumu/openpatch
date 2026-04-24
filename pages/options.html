@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenPatch Settings</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="page">
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>OpenPatch 设置</h1>
+          <p>只需要配置 Token、仓库和目标分支。</p>
+        </div>
+        <div class="actions compact-actions">
+          <a class="button-link" href="about.html">About</a>
+          <span id="token-state" class="badge">未配置</span>
+        </div>
+      </header>
+
+      <form id="options-form" class="panel">
+        <label>
+          GitHub Token
+          <input id="github-token" type="password" autocomplete="off" placeholder="github_pat_xxx">
+        </label>
+
+        <label>
+          仓库地址
+          <input id="repository" type="text" placeholder="afumu/snake-game-test 或 GitHub URL">
+        </label>
+
+        <details open>
+          <summary>高级设置</summary>
+          <div class="grid">
+            <label>
+              目标分支
+              <input id="base-branch" type="text" placeholder="main">
+            </label>
+
+            <label>
+              Patch 目录
+              <input id="patch-dir" type="text" placeholder=".ai-patches">
+            </label>
+          </div>
+
+          <label class="check">
+            <input id="auto-open-branch" type="checkbox">
+            Upload 后打开目标分支页面
+          </label>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="primary">保存设置</button>
+          <button type="button" id="clear-token">清除 Token</button>
+        </div>
+
+        <p id="status" class="status"></p>
+      </form>
+    </main>
+
+    <script type="module" src="../src/options.js"></script>
+  </body>
+</html>
